@@ -4,27 +4,38 @@ gsap.registerPlugin(ScrollTrigger);
 document.addEventListener("DOMContentLoaded", () => {
     
     /* ---------- EPIC SEAMLESS LOADER ---------- */
-    // Hide text and scroll initially so we only see the video "loading" effect
-    gsap.set(".hero-content", { opacity: 0 });
+    // Hide scroll and navbar initially
     gsap.set(".hero-scroll", { opacity: 0 });
+    gsap.set("#navbar", { opacity: 0, y: -20 });
     
     // Zoom in the hero video for the loader state
-    gsap.set(".hero-video-wrap", { scale: 1.4 });
+    gsap.set(".hero-video-wrap", { scale: 1.3 });
 
     const tlLoader = gsap.timeline({
         onComplete: () => {
-            document.getElementById("loader").style.display = "none";
+            const loaderEl = document.getElementById("loader");
+            if (loaderEl) loaderEl.style.display = "none";
             document.body.classList.remove("loading");
             initScrollAnimations();
         }
     });
 
-    // Wait 1.5 seconds for the user to see the "ASADA" loader text over the video
-    tlLoader.to({}, { duration: 1.5 });
+    // 1. Fade in and slightly scale up the Logo over the zoomed video
+    tlLoader.to(".loader-logo", {
+        opacity: 1,
+        scale: 1,
+        duration: 1.2,
+        ease: "power3.out"
+    });
 
-    // Fade out "ASADA" text
-    tlLoader.to(".loader-text", {
+    // Hold it for a moment
+    tlLoader.to({}, { duration: 0.8 });
+
+    // 2. Fade out the Logo AND start zooming out the video
+    tlLoader.addLabel("zoomOut");
+    tlLoader.to(".loader-logo", {
         opacity: 0,
+        scale: 1.05,
         duration: 0.8,
         ease: "power2.inOut"
     }, "zoomOut");
@@ -32,21 +43,21 @@ document.addEventListener("DOMContentLoaded", () => {
     // Seamlessly zoom out the hero video to 1.0, pulling the user into the page
     tlLoader.to(".hero-video-wrap", {
         scale: 1,
-        duration: 2,
+        duration: 2.2,
         ease: "power4.inOut"
     }, "zoomOut");
 
-    // Bring in the Home text
-    tlLoader.to(".hero-content", { opacity: 1, duration: 0.1 }, "-=1.0");
-    tlLoader.from(".hero-title .line-inner", {
-        yPercent: 110,
-        stagger: 0.15,
-        duration: 1.4,
-        ease: "power4.out"
-    }, "-=1.0")
-    .from(".hero-tag", { opacity: 0, y: 20, duration: 1 }, "-=0.8")
-    .to(".hero-scroll", { opacity: 1, duration: 0.1 }, "-=0.8")
-    .from(".hero-scroll", { y: 20, duration: 1 }, "-=0.8");
+    // 3. Bring in the Navbar
+    tlLoader.to("#navbar", { 
+        opacity: 1, 
+        y: 0, 
+        duration: 1.2, 
+        ease: "power3.out" 
+    }, "-=1.2");
+
+    // 4. Bring in the Scroll Indicator
+    tlLoader.to(".hero-scroll", { opacity: 1, duration: 0.1 }, "-=1.0")
+            .fromTo(".hero-scroll", { y: 20 }, { y: 0, duration: 1, ease: "power3.out" }, "-=1.0");
 
     /* ---------- NAVBAR ON SCROLL ---------- */
     const navbar = document.getElementById("navbar");
@@ -146,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // Image/Video Container Masks - Premium Reveal with Inner Scale
+        // Image/Video Container Masks - Premium Reveal with Inner Scale & Blur
         document.querySelectorAll(".gs-mask").forEach(mask => {
             const media = mask.querySelector("img, video");
             
@@ -161,32 +172,42 @@ document.addEventListener("DOMContentLoaded", () => {
                 clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)"
             }, {
                 clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-                duration: 1.6,
-                ease: "power4.inOut"
+                duration: 1.0,
+                ease: "power3.inOut"
             });
 
             if (media) {
                 tl.fromTo(media, {
-                    scale: 1.15
+                    scale: 1.15,
+                    filter: "blur(8px)"
                 }, {
                     scale: 1,
-                    duration: 2,
-                    ease: "power3.out"
-                }, "-=1.3");
+                    filter: "blur(0px)",
+                    duration: 1.4,
+                    ease: "power2.out"
+                }, "-=0.8");
             }
         });
 
-        // Text slide up - Refined easing and dynamic delays
+        // Text slide up - Hyper Premium Blur & 3D Fold
         document.querySelectorAll(".gs-up").forEach(el => {
             let delay = 0;
-            if (el.classList.contains("delay-1")) delay = 0.15;
-            if (el.classList.contains("delay-2")) delay = 0.3;
-            if (el.classList.contains("delay-3")) delay = 0.45;
+            if (el.classList.contains("delay-1")) delay = 0.1;
+            if (el.classList.contains("delay-2")) delay = 0.2;
+            if (el.classList.contains("delay-3")) delay = 0.3;
 
-            gsap.from(el, {
-                y: 40,
+            gsap.fromTo(el, {
+                y: 30,
                 opacity: 0,
-                duration: 1.4,
+                filter: "blur(8px)",
+                rotationX: -10, // Subtle 3D fold
+                transformOrigin: "top center"
+            }, {
+                y: 0,
+                opacity: 1,
+                filter: "blur(0px)",
+                rotationX: 0,
+                duration: 1.0,
                 delay: delay,
                 ease: "power3.out",
                 scrollTrigger: {
@@ -196,12 +217,17 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // Fade Ins - Added subtle lift
+        // Fade Ins - Soft Blur Lift
         document.querySelectorAll(".gs-fade").forEach(el => {
-            gsap.from(el, {
+            gsap.fromTo(el, {
                 opacity: 0,
                 y: 15,
-                duration: 1.5,
+                filter: "blur(6px)"
+            }, {
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                duration: 1.0,
                 ease: "power2.out",
                 scrollTrigger: {
                     trigger: el,
@@ -210,14 +236,19 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // Services lines - Staggered entrance
+        // Services lines - Staggered Blur Slide
         const servicesList = document.querySelector(".services-list");
         if (servicesList) {
-            gsap.from(".gs-line", {
+            gsap.fromTo(".gs-line", {
                 opacity: 0,
                 x: -20,
-                duration: 1.2,
-                stagger: 0.1,
+                filter: "blur(8px)"
+            }, {
+                opacity: 1,
+                x: 0,
+                filter: "blur(0px)",
+                duration: 0.8,
+                stagger: 0.08,
                 ease: "power3.out",
                 scrollTrigger: {
                     trigger: servicesList,

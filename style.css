@@ -51,6 +51,13 @@ ul { list-style: none; }
 
 
 /* ---------- EPIC LOADER ---------- */
+body.loading #navbar,
+body.loading .hero-scroll,
+body.loading .hero-content {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
 #loader {
     position: fixed;
     inset: 0;
@@ -61,12 +68,11 @@ ul { list-style: none; }
     justify-content: center;
     pointer-events: none;
 }
-.loader-text {
-    font-size: clamp(3rem, 8vw, 6rem);
-    color: var(--ink-white);
-    letter-spacing: 0.3em;
-    font-weight: normal;
-    mix-blend-mode: difference;
+.loader-logo {
+    height: 35px;
+    filter: invert(1);
+    opacity: 0;
+    transform: scale(0.95);
 }
 
 /* ---------- NAVBAR ---------- */
