@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asada Studio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="loading">
+    <!-- Epic Loader Overlay -->
+
+    <!-- Fullscreen Minimalist Menu -->
+    <div id="fullscreen-menu">
+      <div class="menu-bg"></div>
+      <div class="menu-inner">
+        <nav class="menu-nav">
+          <div class="menu-link-wrap">
+            <a href="#hero" class="menu-link"
+              ><span class="menu-num">01</span> Home</a
+            >
+          </div>
+          <div class="menu-link-wrap">
+            <a href="#sobre" class="menu-link"
+              ><span class="menu-num">02</span> Sobre</a
+            >
+          </div>
+          <div class="menu-link-wrap">
+            <a href="#projetos" class="menu-link"
+              ><span class="menu-num">03</span> Projetos</a
+            >
+          </div>
+          <div class="menu-link-wrap">
+            <a href="#servicos" class="menu-link"
+              ><span class="menu-num">04</span> Serviços</a
+            >
+          </div>
+          <div class="menu-link-wrap">
+            <a href="#contato" class="menu-link"
+              ><span class="menu-num">05</span> Contato</a
+            >
+          </div>
+        </nav>
+        <div class="menu-footer">
+          <div class="menu-col">
+            <p>Av. Paulista, 1000</p>
+            <p>São Paulo, SP</p>
+          </div>
+          <div class="menu-col">
+            <p>info@asadastudio.com</p>
+            <p>+55 11 4140-7080</p>
+          </div>
+          <div class="menu-col">
+            <a href="#" class="menu-social">Instagram</a>
+            <a href="#" class="menu-social">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+      <a href="#hero" class="nav-logo">
+        <img src="img/logo-footer.png" alt="Asada Studio" />
+      </a>
+      <button class="menu-toggle" id="menu-toggle">
+        <span class="line line-1"></span>
+        <span class="line line-2"></span>
+      </button>
+    </nav>
+
+    <!-- Smooth Wrapper for GSAP -->
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <!-- HERO -->
+        <section id="hero">
+          <div class="hero-video-wrap">
+            <video
+              id="hero-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              class="gs-parallax-hero"
+            >
+              <source src="videos/home-video.webm" type="video/webm" />
+            </video>
+          </div>
+
+          <div class="hero-scroll">
+            <span class="scroll-label">Arraste para baixo</span>
+            <div class="scroll-line"></div>
+          </div>
+        </section>
+
+        <!-- SOBRE -->
+        <section id="sobre" class="section">
+          <div class="container">
+            <div class="sobre-grid">
+              <div class="sobre-col-left">
+                <span class="section-index gs-fade">01</span>
+                <h2 class="sobre-heading gs-up">
+                  Espaços que revelam a sua essência.
+                </h2>
+              </div>
+              <div class="sobre-col-right">
+                <p class="sobre-text gs-up">
+                  O Asada Studio propõe um retorno ao primitivo, à pureza dos
+                  materiais e das formas, ao aconchego das fibras naturais, à
+                  criatividade autóctone e à sabedoria artesã anciã.
+                </p>
+                <p class="sobre-text gs-up delay-1">
+                  Mais do que ambientes, queremos proporcionar sensações em
+                  nossos projetos.
+                </p>
+                <p class="sobre-text gs-up delay-2">
+                  Valorizamos o que nos é propriamente nacional: técnicas
+                  construtivas, design, arte, com grande admiração à arquitetura
+                  moderna brasileira. Nossos projetos partem dessa narrativa
+                  essencialmente pura, unindo o melhor do design brasileiro com
+                  um olhar contemporâneo.
+                </p>
+                <p class="sobre-text gs-up delay-3">
+                  Estabelecido em São Paulo desde 2022, o Asada Studio foi
+                  fundado e é dirigido por Luis Asada. Formado em Arquitetura e
+                  Urbanismo pela FAAP, complementou seus estudos no exterior na
+                  Cooper Union em Nova York e no Instituto Marangoni em Milão.
+                  Trabalhou em renomados escritórios, como o Studio Arthur Casas
+                  e Bernardes Arquitetura além da Galeria Millan, atual Almeida
+                  & Dale. Com fácil trânsito entre a Arquitetura, o Design e as
+                  Artes, traduz seu olhar esteta em projetos autorais, vivos e
+                  acolhedores.
+                </p>
+              </div>
+            </div>
+            <div class="sobre-img-wrap gs-mask">
+              <img
+                src="img/Foto-sobre.jpeg"
+                alt="Luis Asada"
+                class="sobre-img gs-parallax"
+              />
+              <div class="sobre-img-caption gs-fade">
+                São Paulo, Brasil · FAAP · Cooper Union
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section id="projetos" class="section">
+          <div class="container">
+            <div class="section-header gs-fade">
+              <span class="section-index">02</span>
+              <h2 class="section-title">Projetos Selecionados</h2>
+            </div>
+          </div>
+
+          <!-- Projeto 1 (Full) -->
+          <div class="project-full gs-mask">
+            <div class="project-video-wrap">
+              <video autoplay muted loop playsinline class="gs-parallax">
+                <source src="videos/Asada Studio.mp4" type="video/mp4" />
+              </video>
+              <div class="project-caption">
+                <span class="proj-num">001</span>
+                <h3 class="proj-name">Arquitetura de Origem</h3>
+                <span class="proj-cat">Conceito Residencial</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projetos 2 e 3 (Duo) -->
+          <div class="container">
+            <div class="projects-duo">
+              <div class="project-duo-item gs-mask">
+                <div class="project-video-wrap">
+                  <video autoplay muted loop playsinline class="gs-parallax">
+                    <source
+                      src="videos/Asada Studio (1).mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <div class="project-caption">
+                    <span class="proj-num">002</span>
+                    <h3 class="proj-name">Refúgio Urbano</h3>
+                    <span class="proj-cat">Design de Interiores</span>
+                  </div>
+                </div>
+              </div>
+              <div class="project-duo-item mt-offset gs-mask delay-mobile">
+                <div class="project-video-wrap">
+                  <video autoplay muted loop playsinline class="gs-parallax">
+                    <source
+                      src="videos/Asada Studio (2).mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <div class="project-caption">
+                    <span class="proj-num">003</span>
+                    <h3 class="proj-name">Diálogos Formais</h3>
+                    <span class="proj-cat">Mobiliário Autoral</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SERVICOS -->
+        <section id="servicos" class="section">
+          <div class="container">
+            <div class="section-header gs-fade">
+              <span class="section-index">03</span>
+              <h2 class="section-title">Nossas Atuações</h2>
+            </div>
+            <ul class="services-list">
+              <li class="service-item gs-line">
+                <span class="svc-num">01</span>
+                <span class="svc-name">Projeto Arquitetônico</span>
+                <span class="svc-arrow">↘</span>
+              </li>
+              <li class="service-item gs-line">
+                <span class="svc-num">02</span>
+                <span class="svc-name">Arquitetura de Interiores</span>
+                <span class="svc-arrow">↘</span>
+              </li>
+              <li class="service-item gs-line">
+                <span class="svc-num">03</span>
+                <span class="svc-name">Design de Mobiliário</span>
+                <span class="svc-arrow">↘</span>
+              </li>
+              <li class="service-item gs-line">
+                <span class="svc-num">04</span>
+                <span class="svc-name">Consultoria de Design</span>
+                <span class="svc-arrow">↘</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato" class="section section-last">
+          <div class="container">
+            <div class="contato-grid">
+              <div class="contato-left">
+                <span class="section-index gs-fade">04</span>
+                <h2 class="contato-heading gs-up">
+                  Vamos construir algo atemporal?
+                </h2>
+
+                <div class="contato-links">
+                  <a
+                    href="mailto:info@asadastudio.com"
+                    class="contato-link gs-fade"
+                  >
+                    <span class="link-label">Email</span>
+                    <span class="link-val">info@asadastudio.com</span>
+                  </a>
+                  <a
+                    href="https://wa.me/551141407080"
+                    class="contato-link gs-fade"
+                  >
+                    <span class="link-label">WhatsApp</span>
+                    <span class="link-val">+55 11 4140‑7080</span>
+                  </a>
+                </div>
+              </div>
+              <div class="contato-right gs-up">
+                <p class="contato-note">
+                  Estamos analisando comissões exclusivas para 2026 — 2027.
+                </p>
+                <p class="contato-address">
+                  Av. Paulista, 1000<br />São Paulo, SP — Brasil
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER PREMIUM -->
+        <footer id="footer">
+          <div class="container">
+            <div class="footer-huge-text gs-up">ASADA</div>
+            <div class="footer-bottom gs-fade">
+              <div class="footer-col">
+                <span class="footer-copy">© 2026 Asada Studio.</span>
+              </div>
+              <div class="footer-col footer-links-row">
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Pinterest</a>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
